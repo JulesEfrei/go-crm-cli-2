@@ -56,6 +56,12 @@ func initMemoryType() {
 		Config.Store = jsonStore
 	case "memory":
 		Config.Store = storage.NewMemoryStore()
+	case "sqlite":
+		gormStore, err := storage.NewGormStorage(Config.PersistentStorage.Path + "/" + Config.PersistentStorage.Name + ".db")
+		if err != nil {
+			log.Fatalf("failed to create GORM storage: %v", err)
+		}
+		Config.Store = gormStore
 	default:
 		Config.Store = storage.NewMemoryStore()
 	}

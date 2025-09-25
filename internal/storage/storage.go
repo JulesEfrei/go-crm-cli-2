@@ -3,9 +3,9 @@ package storage
 import "fmt"
 
 type Contact struct {
-	ID    int
-	Name  string
-	Email string
+	ID    int    `gorm:"primaryKey"`
+	Name  string `gorm:"not null"`
+	Email string `gorm:"unique;not null"`
 }
 
 func NewContact(name, email string) (*Contact, error) {

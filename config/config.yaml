@@ -1,4 +1,4 @@
-memoryType: json
+memoryType: sqlite
 persistentStorage:
-  path: .
-  name: test_config
+  path: data
+  name: crm
