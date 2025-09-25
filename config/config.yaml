@@ -1,0 +1,4 @@
+memoryType: json
+persistentStorage:
+  path: .
+  name: test_config
